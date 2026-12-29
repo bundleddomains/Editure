@@ -1,4 +1,3 @@
-
 // PART EDITOR — SELECTION & TRANSFORMS
 
 (function(){
@@ -147,11 +146,16 @@
 
       watchedDocs.add(doc);
 
-      doc.addEventListener("click",event=>{
+doc.addEventListener("pointerdown",event=>{
 
         if(!active) return;
 
-        const el = event.target;
+const el = doc.elementFromPoint(
+  event.clientX,
+  event.clientY
+);
+
+if(!el) return;
 
         if(!el.matches(partSelector)) return;
 
