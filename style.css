@@ -487,3 +487,17 @@ box-shadow:
 .code-collect-btn:active{
 transform:scale(.96);
 }
+
+/* PARTS BUTTON */
+
+#partsBtn{
+  background:#000;
+  color:#fff;
+  box-shadow:0 0 10px rgba(0,0,0,.65);
+}
+
+#partsBtn.active{
+  background:#000;
+  box-shadow:0 0 0 1px #fff,
+             0 0 12px rgba(255,255,255,.2);
+}
