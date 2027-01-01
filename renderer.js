@@ -25,9 +25,31 @@ function inferSize(content,t){
 }
 
 function asSrcdoc(content){
-  if(/<!doctype|<html/i.test(content)){
-    return content;
+if(/<!doctype|<html/i.test(content)){
+
+  const centerCSS = `
+<style>
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  background:transparent;
+}
+body{
+  display:grid;
+  place-content:center;
+}
+</style>`;
+
+  if(/<\/head>/i.test(content)){
+    return content.replace(
+      /<\/head>/i,
+      centerCSS + "</head>"
+    );
   }
+
+  return centerCSS + content;
+}
 
   return `
 <!doctype html>
